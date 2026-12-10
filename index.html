@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>10101 홍길동 | 아두이노 스마트 시스템 포트폴리오</title>
+  <title>10101 홍길동 | LED 라인 게임 포트폴리오</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -22,7 +22,8 @@
       color: var(--text);
       line-height: 1.65;
     }
-    /* 상단 고정 내비게이션 */
+
+    /* 상단 고정 메뉴바 */
     nav {
       position: sticky;
       top: 0;
@@ -33,7 +34,7 @@
       padding: 0.85rem 1.5rem;
     }
     .nav-inner {
-      max-width: 1020px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -60,7 +61,7 @@
     }
     .nav-links a:hover { color: var(--accent); }
 
-    /* 히어로 헤더 */
+    /* 메인 타이틀 헤더 */
     header {
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: #ffffff;
@@ -76,46 +77,46 @@
       margin-bottom: 1rem;
     }
     header h1 {
-      font-size: 2rem;
+      font-size: 2.1rem;
       font-weight: 800;
       margin-bottom: 0.75rem;
       letter-spacing: -0.02em;
     }
     header p {
-      max-width: 680px;
+      max-width: 650px;
       margin: 0 auto 1.25rem;
       color: #cbd5e1;
       font-size: 1.05rem;
     }
     .student-meta {
-      font-size: 0.92rem;
+      font-size: 0.95rem;
       color: #93c5fd;
       font-weight: 600;
     }
 
-    /* 공통 컨테이너 & 섹션 */
+    /* 본문 레이아웃 */
     main {
-      max-width: 1020px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 2.5rem 1.5rem 5rem;
     }
     section {
-      margin-bottom: 4rem;
+      margin-bottom: 3.8rem;
       scroll-margin-top: 70px;
     }
     .section-header {
       border-left: 4px solid var(--accent);
       padding-left: 0.85rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
     }
     .section-header span {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--accent);
-      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
     .section-header h2 {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       color: #0f172a;
     }
     .card {
@@ -127,66 +128,17 @@
       margin-bottom: 1.25rem;
     }
     .card h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       color: var(--primary);
       margin-bottom: 0.75rem;
     }
 
-    /* 1. 사전 실습 그리드 */
-    .practice-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.1rem;
-    }
-    .practice-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .media-slot {
-      background: #e2e8f0;
-      height: 185px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #475569;
-      font-size: 0.88rem;
-      text-align: center;
-      padding: 1rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .media-slot img, .media-slot video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .practice-body { padding: 1.1rem; }
-    .day-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 0.25rem;
-      display: block;
-    }
-    .practice-body h4 {
-      font-size: 1.02rem;
-      margin-bottom: 0.45rem;
-    }
-    .practice-body p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* 2. I-P-O 구조도 */
+    /* I-P-O 구조 카드 */
     .ipo-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
-      margin-top: 0.75rem;
+      margin-top: 0.5rem;
     }
     .ipo-box {
       background: #f1f5f9;
@@ -204,15 +156,55 @@
     }
     .ipo-box p { font-size: 0.92rem; color: #334155; }
 
-    .diagram-grid {
+    /* 사진 & 회로도 2단 배치 */
+    .photo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1rem;
-      margin-top: 1rem;
     }
-    .diagram-box .media-slot { height: 240px; border-radius: 8px; }
+    .media-slot {
+      background: #e2e8f0;
+      height: 240px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #475569;
+      font-size: 0.9rem;
+      text-align: center;
+      overflow: hidden;
+    }
+    .media-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .caption {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      text-align: center;
+    }
 
-    /* 3. 코드 & 오류 해결 */
+    /* 핀 연결 표 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.9rem;
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    /* 코드 포인트 & 오류 해결 */
     .points-list {
       list-style: none;
       display: grid;
@@ -245,11 +237,12 @@
     .problem strong { color: #b91c1c; display: block; margin-bottom: 0.35rem; }
     .solution strong { color: #15803d; display: block; margin-bottom: 0.35rem; }
 
+    /* 코드 블록 */
     .code-wrapper {
       background: #0f172a;
       border-radius: 10px;
       overflow: hidden;
-      margin-top: 0.75rem;
+      margin-top: 0.5rem;
     }
     .code-header {
       background: #1e293b;
@@ -280,7 +273,7 @@
       line-height: 1.55;
     }
 
-    /* 4. 시연 영상 & 제작 과정 갤러리 */
+    /* 작동 시연 영상 */
     .video-container {
       background: #0f172a;
       border-radius: 10px;
@@ -290,24 +283,10 @@
       align-items: center;
       justify-content: center;
       color: #94a3b8;
-      margin-bottom: 1.25rem;
     }
-    .video-container video, .video-container iframe {
+    .video-container video {
       width: 100%;
       height: 100%;
-    }
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.85rem;
-      margin-top: 0.75rem;
-    }
-    .gallery-item .media-slot { height: 165px; border-radius: 8px; }
-    .gallery-item p {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 0.4rem;
-      text-align: center;
     }
 
     footer {
@@ -321,159 +300,140 @@
 </head>
 <body>
 
-  <!-- 상단 메뉴바 -->
+  <!-- 상단 메뉴 -->
   <nav>
     <div class="nav-inner">
-      <div class="nav-brand">10101 홍길동 | 아두이노 포트폴리오</div>
+      <div class="nav-brand">10101 홍길동 | LED 라인 게임</div>
       <div class="nav-links">
-        <a href="#practice">1. 사전 실습</a>
-        <a href="#design">2. 기획 및 설계</a>
-        <a href="#code">3. 코드·오류 해결</a>
-        <a href="#demo">4. 작품 시연·소감</a>
+        <a href="#intro">1. 작품 소개 및 동기</a>
+        <a href="#circuit">2. 회로 및 부품</a>
+        <a href="#code">3. 코드 및 오류 해결</a>
+        <a href="#demo">4. 작품 시연 및 소감</a>
       </div>
     </div>
   </nav>
 
-  <!-- 메인 타이틀 -->
+  <!-- 메인 헤더 -->
   <header>
-    <div class="badge">2026 윈터스쿨 | 아두이노로 구현하는 지속가능한 스마트 라이프</div>
-    <h1>초음파 센서와 서보모터를 활용한 비접촉 스마트 분리수거함</h1>
-    <p>손을 대지 않고 자동으로 뚜껑이 열려 위생적이고 분리배출을 유도하는 교실용 스마트 자동화 기기</p>
-    <div class="student-meta">1학년 1반 1번 홍길동 (샘플 포트폴리오)</div>
+    <div class="badge">2026 윈터스쿨 아두이노 개인 작품 포트폴리오</div>
+    <h1>인터럽트 제어를 활용한 반응속도 LED 라인 게임</h1>
+    <p>순차 점등되는 LED 중 목표 불빛이 켜진 순간 푸시 버튼을 눌러 점수를 획득하는 아두이노 타이밍 게임기</p>
+    <div class="student-meta">제작자: 1학년 1반 1번 홍길동</div>
   </header>
 
   <main>
-    <!-- 섹션 1: 사전 심화 실습 기록 -->
-    <section id="practice">
+    <!-- 1. 작품 소개 및 제작 동기 -->
+    <section id="intro">
       <div class="section-header">
-        <span>Step 01 · Day 1~2</span>
-        <h2>1. 사전 심화 실습 기록 (5종)</h2>
-      </div>
-      <div class="practice-grid">
-        <div class="practice-card">
-          <div class="media-slot">
-            <!-- 학생 본인이 찍은 사진 파일명으로 교체 (예: src="dice.jpg") -->
-            <img src="dice.jpg" alt="LED 주사위 실습 사진" onerror="this.style.display='none'; this.parentElement.innerHTML='[실습 사진 1]<br>LED 주사위 (dice.jpg)';" />
-          </div>
-          <div class="practice-body">
-            <span class="day-tag">1일차 · 난수 생성 알고리즘</span>
-            <h4>LED 주사위</h4>
-            <p>푸시 버튼을 누를 때 random(1, 7) 함수로 난수를 생성해 6개의 LED가 주사위 눈금처럼 점등되도록 구현했습니다.</p>
-          </div>
-        </div>
-
-        <div class="practice-card">
-          <div class="media-slot">
-            <img src="KakaoTalk_20261210_110332175.jpg" alt="LED 라인 게임 실습 사진" onerror="this.style.display='none'; this.parentElement.innerHTML='[실습 사진 2]<br>LED 라인 게임 (line.jpg)';" />
-          </div>
-          <div class="practice-body">
-            <span class="day-tag">1일차 · 타이밍 판정 & 인터럽트</span>
-            <h4>LED 라인 게임</h4>
-            <p>순차 이동하는 LED 중 목표 LED가 켜진 순간 버튼을 누르면 점수가 오르고 이동 속도가 빨라지는 타이밍 게임을 만들었습니다.</p>
-          </div>
-        </div>
-
-        <div class="practice-card">
-          <div class="media-slot">
-            <img src="button_game.jpg" alt="LED 버튼 게임 실습 사진" onerror="this.style.display='none'; this.parentElement.innerHTML='[실습 사진 3]<br>LED 버튼 게임 (button_game.jpg)';" />
-          </div>
-          <div class="practice-body">
-            <span class="day-tag">1일차 · 장애물 회피 로직</span>
-            <h4>LED 버튼 게임</h4>
-            <p>버튼 입력으로 캐릭터의 상태를 전환해 다가오는 장애물 신호를 피하는 실시간 조건 제어 알고리즘을 익혔습니다.</p>
-          </div>
-        </div>
-
-        <div class="practice-card">
-          <div class="media-slot">
-            <img src="ruler.jpg" alt="디지털 스마트 룰러 실습 사진" onerror="this.style.display='none'; this.parentElement.innerHTML='[실습 사진 4]<br>디지털 스마트 룰러 (ruler.jpg)';" />
-          </div>
-          <div class="practice-body">
-            <span class="day-tag">2일차 · 초음파 측정 + I2C LCD</span>
-            <h4>디지털 스마트 룰러</h4>
-            <p>초음파 왕복 시간으로 물체까지의 거리를 cm 단위로 계산하고, I2C LCD 화면에 실시간 거리를 출력했습니다.</p>
-          </div>
-        </div>
-
-        <div class="practice-card">
-          <div class="media-slot">
-            <img src="doorlock.jpg" alt="스마트 도어락 실습 사진" onerror="this.style.display='none'; this.parentElement.innerHTML='[실습 사진 5]<br>스마트 도어락 (doorlock.jpg)';" />
-          </div>
-          <div class="practice-body">
-            <span class="day-tag">2일차 · RFID 무선 인증 + 서보모터</span>
-            <h4>스마트 도어락</h4>
-            <p>등록된 RFID 카드의 고유 UID를 판별해 일치할 때만 부저 알림음과 함께 서보모터 잠금장치가 열리도록 제어했습니다.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 섹션 2: 프로젝트 기획 및 I-P-O 설계 -->
-    <section id="design">
-      <div class="section-header">
-        <span>Step 02 · Day 3</span>
-        <h2>2. 프로젝트 기획 및 시스템 설계</h2>
+        <span>01 · PROJECT OVERVIEW</span>
+        <h2>1. 작품 소개 및 제작 동기</h2>
       </div>
 
       <div class="card">
-        <h3>제작 동기 (해결하려는 일상 속 불편함)</h3>
+        <h3>제작 동기</h3>
         <p>
-          학교 교실이나 급식실에서 쓰레기를 버릴 때, 뚜껑이 있는 분리수거함은 손잡이가 오염되어 있어 손으로 직접 열기 꺼려지는 불편함이 있었습니다. 
-          뚜껑을 열어 두면 악취가 나고 벌레가 꼬이기 때문에, 사용자가 쓰레기를 버리려고 손을 가까이 가져갈 때만 자동으로 뚜껑이 열리고 일정 시간 뒤 닫히는 비접촉 장치를 만들고자 했습니다. 
-          2일 차에 배운 초음파 거리 측정 기술과 서보모터 각도 제어, I2C LCD 상태 표시 기능을 결합해 위생적이고 사용하기 편리한 스마트 분리수거함을 설계했습니다.
+          오락실에 있는 타이밍 버튼 게임기처럼, 빠르게 움직이는 불빛을 보고 정확한 순간에 반응해 점수를 겨루는 미니 게임기를 직접 만들어 보고 싶었습니다. 
+          특히 기존 방식처럼 <code>delay()</code> 함수만 사용하면 불빛이 켜져 있는 동안 버튼을 눌러도 신호를 놓치는 문제가 생긴다는 점을 알게 되었고, 
+          외부 이벤트가 발생하면 즉시 반응하는 <strong>아두이노 인터럽트(Interrupt)</strong> 기능을 적용해 반응속도 측정이 가능한 LED 라인 게임을 제작했습니다.
         </p>
       </div>
 
       <div class="card">
-        <h3>시스템 I-P-O (입력 - 처리 - 출력) 설계</h3>
+        <h3>시스템 구성 (입력 - 처리 - 출력)</h3>
         <div class="ipo-grid">
           <div class="ipo-box">
-            <strong>Input (입력 · 감지 센서)</strong>
-            <p>초음파 거리 센서(HC-SR04)로 분리수거함 전면 15cm 이내의 손 또는 쓰레기 접근 거리를 실시간 측정</p>
+            <strong>Input (입력)</strong>
+            <p>디지털 푸시 버튼(2번 핀, 외부 인터럽트 INT.0)을 통해 사용자의 버튼 누름 순간을 즉시 감지</p>
           </div>
           <div class="ipo-box process">
-            <strong>Process (처리 · 아두이노 제어)</strong>
-            <p>거리 값이 15cm 이하일 때 열림 상태를 실행하고, 감지 후 3초간 대기한 뒤 안전하게 닫힘 상태로 복귀</p>
+            <strong>Process (처리)</strong>
+            <p>목표 LED(7번 핀) 점등 여부 판별 후 점수 증감(+1 / -1), 성공 시 이동 대기 시간(tempo) 10% 단축</p>
           </div>
           <div class="ipo-box output">
-            <strong>Output (출력 · 모터 및 알림)</strong>
-            <p>서보모터(SG90) 90° 회전으로 뚜껑 개폐, I2C LCD에 'OPEN / CLOSE' 안내 문구 출력 및 부저 알림</p>
-          </div>
-        </div>
-        <p style="margin-top: 1rem; font-size: 0.92rem; color: #475569;">
-          <strong>사용 부품 목록:</strong> 아두이노 UNO 1개, 브레드보드 1개, 초음파 센서(HC-SR04) 1개, 서보모터(SG90) 1개, I2C 1602 LCD 1개, 피에조 부저 1개, 우드락 및 점퍼선 다수
-        </p>
-      </div>
-
-      <div class="diagram-grid">
-        <div class="card diagram-box">
-          <h3>동작 순서도</h3>
-          <div class="media-slot">
-            <img src="flowchart.jpg" alt="동작 순서도 사진" onerror="this.style.display='none'; this.parentElement.innerHTML='[순서도 사진 영역]<br>종이에 그린 I-P-O 순서도 사진 (flowchart.jpg)';" />
-          </div>
-        </div>
-        <div class="card diagram-box">
-          <h3>회로 연결 및 핀 배치도</h3>
-          <div class="media-slot">
-            <img src="circuit.jpg" alt="회로 연결 사진" onerror="this.style.display='none'; this.parentElement.innerHTML='[회로도 사진 영역]<br>브레드보드 배선 사진 (circuit.jpg)';" />
+            <strong>Output (출력)</strong>
+            <p>6개의 LED(3~8번 핀) 순차 이동 점등 및 시리얼 모니터를 통한 실시간 점수·승패 결과 출력</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 섹션 3: 핵심 코드 및 오류 해결 기록 -->
+    <!-- 2. 회로 구성 및 동작 원리 -->
+    <section id="circuit">
+      <div class="section-header">
+        <span>02 · HARDWARE & CIRCUIT</span>
+        <h2>2. 회로 구성 및 핀 연결</h2>
+      </div>
+
+      <div class="card">
+        <h3>회로 설계도 및 실제 구현 모습</h3>
+        <div class="photo-grid">
+          <div>
+            <div class="media-slot">
+              <img src="circuit.png" alt="회로 배선도" onerror="this.style.display='none'; this.parentElement.innerHTML='[회로 배선도 영역]<br>circuit.png';" />
+            </div>
+            <p class="caption">▲ 브레드보드 및 핀 배선 설계도 (circuit.png)</p>
+          </div>
+          <div>
+            <div class="media-slot">
+              <img src="photo.jpg" alt="실물 회로 사진" onerror="this.style.display='none'; this.parentElement.innerHTML='[실물 회로 사진 영역]<br>photo.jpg';" />
+            </div>
+            <p class="caption">▲ 아두이노 우노와 브레드보드 실물 연결 모습 (photo.jpg)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>사용 부품 및 핀 매핑표</h3>
+        <p style="margin-bottom: 0.75rem; font-size: 0.93rem; color: #475569;">
+          <strong>준비물:</strong> 아두이노 우노 1개, 브레드보드 1개, LED 6개(일반 5개, 목표 1개), 220Ω 저항 6개, 디지털 푸시 버튼 1개, 점퍼선
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>아두이노 핀 번호</th>
+              <th>연결 부품</th>
+              <th>역할 및 특징</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>DIGITAL 2번 (INT.0)</strong></td>
+              <td>디지털 푸시 버튼 (S)</td>
+              <td>외부 인터럽트 입력 핀 (버튼 누름 즉시 감지)</td>
+            </tr>
+            <tr>
+              <td><strong>DIGITAL 3, 4, 5, 6, 8번</strong></td>
+              <td>일반 LED 1~5 (220Ω 저항)</td>
+              <td>순차적으로 이동하며 점등되는 배경 라인 표시</td>
+            </tr>
+            <tr>
+              <td><strong>DIGITAL 7번</strong></td>
+              <td>목표 LED (220Ω 저항)</td>
+              <td>이 LED가 켜진 순간 버튼을 누르면 득점 처리</td>
+            </tr>
+            <tr>
+              <td><strong>5V / GND</strong></td>
+              <td>브레드보드 전원 라인</td>
+              <td>공통 접지(GND) 및 버튼 전원 공급</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 핵심 코드 및 오류 해결 -->
     <section id="code">
       <div class="section-header">
-        <span>Step 03 · Day 4~5</span>
-        <h2>3. 핵심 코드 및 오류 해결 기록</h2>
+        <span>03 · CODE & DEBUGGING</span>
+        <h2>3. 핵심 코드 및 오류 해결 과정</h2>
       </div>
 
       <div class="card">
         <h3>내가 구현한 핵심 코드 포인트 3가지</h3>
         <ul class="points-list">
-          <li><strong>1) 초음파 거리 변환 알고리즘:</strong> <code>pulseIn()</code>으로 측정한 왕복 시간(μs)에 음속을 반영해 cm 단위 거리로 변환하고, 2~400cm 범위 밖의 측정 오류 값을 걸러냈습니다.</li>
-          <li><strong>2) 단계적 개폐 타이머 로직:</strong> 손이 감지되면 서보모터를 90도로 회전시켜 뚜껑을 열고, 사용자가 쓰레기를 버릴 수 있도록 3초간 유지한 뒤 0도로 복귀시켰습니다.</li>
-          <li><strong>3) LCD 화면 깜빡임 방지 처리:</strong> 매 반복문마다 <code>lcd.clear()</code>를 호출하지 않고 열림/닫힘 상태가 바뀔 때만 문구를 갱신해 화면 잔상을 없앴습니다.</li>
+          <li><strong>1) 외부 인터럽트(attachInterrupt) 적용:</strong> <code>delay()</code> 대기 중에도 버튼 입력을 놓치지 않도록 2번 핀에 <code>RISING</code> 방식의 인터럽트 함수를 연결했습니다.</li>
+          <li><strong>2) 난이도 자동 상승 알고리즘:</strong> 목표 LED가 켜졌을 때 버튼을 누르면 <code>tempo = tempo * 9 / 10;</code> 연산을 통해 LED 이동 속도가 10%씩 빨라지도록 구현했습니다.</li>
+          <li><strong>3) 승패 종료 조건 분기:</strong> 점수가 10점을 초과하면 승리(전체 LED 점멸), 0점 미만이 되면 게임 오버로 판정해 게임을 초기화합니다.</li>
         </ul>
       </div>
 
@@ -482,11 +442,11 @@
         <div class="trouble-box">
           <div class="problem">
             <strong>겪은 문제 현상</strong>
-            서보모터가 뚜껑을 들어 올릴 때 순간 전류가 부족해 아두이노가 재시작되거나, 뚜껑 무게 때문에 모터가 미세하게 떨리는 현상이 발생했습니다.
+            푸시 버튼을 한 번만 눌렀는데도 시리얼 모니터에 버튼 입력이 여러 번 인식되어 점수가 한꺼번에 오르거나 깎이는 현상이 발생했습니다.
           </div>
           <div class="solution">
             <strong>원인 분석 및 해결 방법</strong>
-            우드락 뚜껑의 길이를 줄여 무게 중심을 회전축에 가깝게 조정하고, 전원선(5V·GND) 접촉 불량을 점검해 안정적으로 한 번에 열리도록 해결했습니다.
+            스위치 접점이 붙을 때 미세한 전기적 떨림(채터링)으로 인터럽트가 중복 실행되는 문제임을 파악하고, <code>buttonPressed</code> 상태 변수를 추가해 한 턴에 한 번만 판정되도록 수정해 해결했습니다.
           </div>
         </div>
       </div>
@@ -495,141 +455,104 @@
         <h3>아두이노 전체 코드</h3>
         <div class="code-wrapper">
           <div class="code-header">
-            <span>smart_trash_bin.ino</span>
+            <span>led_line_game.ino</span>
             <button class="copy-btn" onclick="copyCode()">코드 복사</button>
           </div>
-          <pre id="arduinoCode">#include &lt;Servo.h&gt;
-#include &lt;Wire.h&gt;
-#include &lt;LiquidCrystal_I2C.h&gt;
+          <pre id="arduinoCode">const int buttonPin = 2;
+const int ledPins[] = {3, 4, 5, 6, 7, 8};
+const int targetIndex = 4; // 7번 핀(목표 LED)
 
-Servo lidServo;
-LiquidCrystal_I2C lcd(0x27, 16, 2);
-
-const int trigPin = 8;
-const int echoPin = 7;
-const int servoPin = 9;
-const int buzzerPin = 4;
-
-bool isOpen = false;
+volatile int score = 0;
+volatile int tempo = 250;
+volatile bool yellowLed = false;
+volatile bool buttonPressed = false;
 
 void setup() {
-  pinMode(trigPin, OUTPUT);
-  pinMode(echoPin, INPUT);
-  pinMode(buzzerPin, OUTPUT);
-
-  lidServo.attach(servoPin);
-  lidServo.write(0); // 초기 닫힘 상태
-
-  lcd.init();
-  lcd.backlight();
-  lcd.setCursor(0, 0);
-  lcd.print("Smart Trash Bin");
-  lcd.setCursor(0, 1);
-  lcd.print("Status: READY");
-}
-
-long getDistance() {
-  digitalWrite(trigPin, LOW);
-  delayMicroseconds(2);
-  digitalWrite(trigPin, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(trigPin, LOW);
-
-  long duration = pulseIn(echoPin, HIGH, 30000);
-  if (duration == 0) return 999;
-  return duration * 0.034 / 2;
+  Serial.begin(9600);
+  pinMode(buttonPin, INPUT);
+  for (int i = 0; i &lt; 6; i++) {
+    pinMode(ledPins[i], OUTPUT);
+  }
+  attachInterrupt(digitalPinToInterrupt(buttonPin), myInterrupt, RISING);
+  Serial.println("=== LED Line Game Start ===");
 }
 
 void loop() {
-  long distance = getDistance();
+  for (int i = 0; i &lt; 6; i++) {
+    buttonPressed = false;
+    yellowLed = (i == targetIndex);
 
-  if (distance &lt;= 15 &amp;&amp; !isOpen) {
-    isOpen = true;
-    tone(buzzerPin, 1000, 120);
-    lidServo.write(90); // 뚜껑 열기
+    digitalWrite(ledPins[i], HIGH);
+    delay(tempo);
+    digitalWrite(ledPins[i], LOW);
 
-    lcd.clear();
-    lcd.setCursor(0, 0);
-    lcd.print("Object Detected");
-    lcd.setCursor(0, 1);
-    lcd.print("Status: OPEN");
-
-    delay(3000); // 3초간 열림 유지
-
-    lidServo.write(0); // 뚜껑 닫기
-    isOpen = false;
-
-    lcd.clear();
-    lcd.setCursor(0, 0);
-    lcd.print("Smart Trash Bin");
-    lcd.setCursor(0, 1);
-    lcd.print("Status: CLOSE");
+    if (score &lt; 0 || score &gt; 10) {
+      endGame();
+    }
   }
-  delay(100);
+}
+
+void myInterrupt() {
+  if (!buttonPressed) {
+    buttonPressed = true;
+    if (yellowLed) {
+      score++;
+      tempo = tempo * 9 / 10; // 속도 10% 증가
+      Serial.print("HIT! Score: ");
+    } else {
+      score--;
+      Serial.print("MISS! Score: ");
+    }
+    Serial.println(score);
+  }
+}
+
+void endGame() {
+  Serial.println(score &gt; 10 ? "YOU WIN!" : "GAME OVER");
+  for (int k = 0; k &lt; 3; k++) {
+    for (int i = 0; i &lt; 6; i++) digitalWrite(ledPins[i], HIGH);
+    delay(200);
+    for (int i = 0; i &lt; 6; i++) digitalWrite(ledPins[i], LOW);
+    delay(200);
+  }
+  score = 0;
+  tempo = 250;
 }</pre>
         </div>
       </div>
     </section>
 
-    <!-- 섹션 4: 최종 작품 시연 및 소감 -->
+    <!-- 4. 작품 시연 및 소감 -->
     <section id="demo">
       <div class="section-header">
-        <span>Step 04 · Day 5</span>
-        <h2>4. 최종 작품 시연 및 소감</h2>
+        <span>04 · DEMO & REFLECTION</span>
+        <h2>4. 작품 작동 시연 및 소감</h2>
       </div>
 
       <div class="card">
-        <h3>작품 작동 시연 영상</h3>
+        <h3>작동 시연 영상</h3>
         <div class="video-container">
-          <!-- 시연 영상 파일명 연결 (예: src="demo.mp4") -->
-          <video controls src="KakaoTalk_20261210_110348200.mp4">
+          <video controls src="demo.mp4">
             브라우저가 동영상을 지원하지 않습니다.
           </video>
         </div>
-
-        <h3>제작 과정 기록 (4컷)</h3>
-        <div class="gallery-grid">
-          <div class="gallery-item">
-            <div class="media-slot">
-              <img src="step1.jpg" alt="과정 1" onerror="this.style.display='none'; this.parentElement.innerHTML='[과정 사진 1]<br>브레드보드 배선 (step1.jpg)';" />
-            </div>
-            <p>1. 초음파·서보모터 배선</p>
-          </div>
-          <div class="gallery-item">
-            <div class="media-slot">
-              <img src="step2.jpg" alt="과정 2" onerror="this.style.display='none'; this.parentElement.innerHTML='[과정 사진 2]<br>코드 업로드 테스트 (step2.jpg)';" />
-            </div>
-            <p>2. 센서 거리 임계값 테스트</p>
-          </div>
-          <div class="gallery-item">
-            <div class="media-slot">
-              <img src="step3.jpg" alt="과정 3" onerror="this.style.display='none'; this.parentElement.innerHTML='[과정 사진 3]<br>우드락 외형 조립 (step3.jpg)';" />
-            </div>
-            <p>3. 우드락 본체 및 뚜껑 조립</p>
-          </div>
-          <div class="gallery-item">
-            <div class="media-slot">
-              <img src="step4.jpg" alt="과정 4" onerror="this.style.display='none'; this.parentElement.innerHTML='[과정 사진 4]<br>최종 완성 모습 (step4.jpg)';" />
-            </div>
-            <p>4. 최종 완성 및 시연 점검</p>
-          </div>
-        </div>
+        <p class="caption">▲ 목표 LED 점등 순간 버튼을 눌러 점수를 올리는 실제 구동 영상 (demo.mp4)</p>
       </div>
 
       <div class="card">
-        <h3>최종 소감 및 보완할 점</h3>
+        <h3>프로젝트 소감 및 보완할 점</h3>
         <p>
-          처음 구상할 때는 초음파 센서와 서보모터만 연결하면 간단히 완성될 줄 알았지만, 실제로 우드락 뚜껑을 부착해 보니 무게 때문에 모터가 힘겨워하고 
-          초음파 센서가 주변 벽면을 잘못 감지하는 예상치 못한 문제를 겪었습니다. 뚜껑의 크기와 회전축 위치를 수정하고 거리 임계값을 15cm로 조정하면서 
-          하드웨어 기구 설계와 소프트웨어 조건문이 서로 맞물려야 제대로 작동한다는 점을 배웠습니다. 
-          다음에는 내부에도 초음파 센서를 하나 더 달아 쓰레기가 가득 찼을 때 LCD에 'FULL' 경고를 띄우는 기능까지 확장해 보고 싶습니다.
+          단순히 LED를 순서대로 켜는 것은 쉬웠지만, 사용자가 버튼을 누르는 찰나의 순간을 정확하게 판정하기 위해 인터럽트 개념을 적용하면서 
+          프로그램의 순차 실행과 이벤트 기반 제어의 차이를 확실히 이해할 수 있었습니다. 
+          또한 버튼이 중복 입력되는 오류를 <code>volatile</code> 변수와 상태 플래그로 해결하면서 하드웨어 신호의 특성을 고려한 코딩의 중요성을 배웠습니다. 
+          다음에는 시리얼 모니터 대신 I2C LCD 화면과 피에조 부저를 연결해 컴퓨터 없이도 점수와 효과음을 확인할 수 있는 독립형 게임기로 발전시키고 싶습니다.
         </p>
       </div>
     </section>
   </main>
 
   <footer>
-    2026 겨울방학 윈터스쿨 · 아두이노로 구현하는 지속가능한 스마트 라이프 포트폴리오 샘플
+    2026 윈터스쿨 · 아두이노 개인 프로젝트 포트폴리오 샘플 (10101 홍길동)
   </footer>
 
   <script>
